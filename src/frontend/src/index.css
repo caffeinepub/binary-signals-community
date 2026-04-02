@@ -1,0 +1,175 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+    --background: 0.12 0.022 240;
+    --foreground: 0.97 0.01 245;
+    --card: 0.17 0.028 240;
+    --card-foreground: 0.97 0.01 245;
+    --popover: 0.17 0.028 240;
+    --popover-foreground: 0.97 0.01 245;
+    --primary: 0.82 0.19 155;
+    --primary-foreground: 0.12 0.022 240;
+    --secondary: 0.72 0.14 220;
+    --secondary-foreground: 0.12 0.022 240;
+    --muted: 0.2 0.025 240;
+    --muted-foreground: 0.68 0.025 240;
+    --accent: 0.72 0.14 220;
+    --accent-foreground: 0.97 0.01 245;
+    --destructive: 0.65 0.22 25;
+    --destructive-foreground: 0.97 0.01 245;
+    --border: 0.25 0.04 240;
+    --input: 0.22 0.035 240;
+    --ring: 0.82 0.19 155;
+    --chart-1: 0.82 0.19 155;
+    --chart-2: 0.72 0.14 220;
+    --chart-3: 0.65 0.22 25;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.15 0.025 240;
+    --sidebar-foreground: 0.97 0.01 245;
+    --sidebar-primary: 0.82 0.19 155;
+    --sidebar-primary-foreground: 0.12 0.022 240;
+    --sidebar-accent: 0.2 0.025 240;
+    --sidebar-accent-foreground: 0.97 0.01 245;
+    --sidebar-border: 0.25 0.04 240;
+    --sidebar-ring: 0.82 0.19 155;
+    --neon-green: 0.82 0.19 155;
+    --neon-blue: 0.72 0.14 220;
+    --surface: 0.17 0.028 240;
+    --surface-raised: 0.2 0.025 240;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .glow-green {
+    box-shadow: 0 0 20px oklch(0.82 0.19 155 / 0.35), 0 0 40px
+      oklch(0.82 0.19 155 / 0.15);
+  }
+  .glow-green-sm {
+    box-shadow: 0 0 12px oklch(0.82 0.19 155 / 0.4);
+  }
+  .glow-blue {
+    box-shadow: 0 0 20px oklch(0.72 0.14 220 / 0.35);
+  }
+  .text-glow-green {
+    text-shadow: 0 0 20px oklch(0.82 0.19 155 / 0.5);
+  }
+  .glass-card {
+    background: oklch(0.17 0.028 240 / 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid oklch(0.25 0.04 240);
+  }
+  .gradient-bg {
+    background: linear-gradient(
+      135deg,
+      oklch(0.12 0.022 240) 0%,
+      oklch(0.14 0.03 230) 50%,
+      oklch(0.12 0.018 250) 100%
+    );
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 15px oklch(0.82 0.19 155 / 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px oklch(0.82 0.19 155 / 0.6), 0 0 60px
+      oklch(0.82 0.19 155 / 0.2);
+  }
+}
+
+@keyframes candle-grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes line-draw {
+  from {
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2.5s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.7s ease-out forwards;
+}
+
+.animate-ticker {
+  animation: ticker-scroll 30s linear infinite;
+}
+
+.candle {
+  transform-origin: bottom;
+  animation: candle-grow 0.8s ease-out forwards;
+}
+
+.line-path {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: line-draw 2s ease-out 0.5s forwards;
+}
